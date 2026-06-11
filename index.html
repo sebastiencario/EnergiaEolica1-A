@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energía Eólica - 1°A</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#fff;
+    color:#111;
+    overflow-x:hidden;
+}
+
+/* ENCABEZADO */
+
+header{
+    height:100vh;
+    background:linear-gradient(135deg,#111,#1e9f48);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero{
+    z-index:2;
+}
+
+.hero h1{
+    font-size:4rem;
+    animation:entrada 1.2s ease;
+}
+
+.hero p{
+    font-size:1.3rem;
+    margin-top:15px;
+    animation:entrada 1.6s ease;
+}
+
+@keyframes entrada{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* NUBES */
+
+.nube{
+    position:absolute;
+    color:rgba(255,255,255,.3);
+    font-size:80px;
+    animation:mover 20s linear infinite;
+}
+
+.nube:nth-child(1){
+    top:15%;
+    left:-10%;
+}
+
+.nube:nth-child(2){
+    top:55%;
+    left:-15%;
+    animation-duration:30s;
+}
+
+@keyframes mover{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(140vw);
+    }
+}
+
+/* AEROGENERADOR */
+
+.molino{
+    margin:50px auto;
+    width:120px;
+    height:120px;
+    position:relative;
+}
+
+.rotor{
+    width:120px;
+    height:120px;
+    position:absolute;
+    animation:girar 4s linear infinite;
+}
+
+.aspa{
+    position:absolute;
+    width:12px;
+    height:60px;
+    background:#1e9f48;
+    left:54px;
+    top:0;
+    border-radius:10px;
+    transform-origin:bottom center;
+}
+
+.aspa:nth-child(2){
+    transform:rotate(120deg);
+}
+
+.aspa:nth-child(3){
+    transform:rotate(240deg);
+}
+
+.torre{
+    width:10px;
+    height:120px;
+    background:#333;
+    margin:auto;
+}
+
+@keyframes girar{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+/* SECCIONES */
+
+section{
+    max-width:1100px;
+    margin:auto;
+    padding:90px 20px;
+}
+
+h2{
+    color:#1e9f48;
+    margin-bottom:20px;
+    font-size:2rem;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.item{
+    background:#f5f5f5;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    transition:.3s;
+}
+
+.item:hover{
+    transform:translateY(-10px);
+}
+
+.item h3{
+    color:#1e9f48;
+    margin-bottom:10px;
+}
+
+.comparaciones{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.dato{
+    background:#111;
+    color:white;
+    padding:25px;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.dato:hover{
+    transform:scale(1.05);
+}
+
+.dato h3{
+    color:#45e070;
+    margin-bottom:10px;
+}
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:70px 20px;
+}
+
+footer h2{
+    color:white;
+}
+
+/* ANIMACIÓN AL HACER SCROLL */
+
+.oculto{
+    opacity:0;
+    transform:translateY(60px);
+    transition:1s;
+}
+
+.mostrar{
+    opacity:1;
+    transform:translateY(0);
+}
+</style>
+</head>
+<body>
+
+<header>
+
+<div class="nube">☁</div>
+<div class="nube">☁</div>
+
+<div class="hero">
+    <h1>🌬️ Energía Eólica</h1>
+    <p>La fuerza del viento convertida en electricidad limpia</p>
+
+    <div class="molino">
+        <div class="rotor">
+            <div class="aspa"></div>
+            <div class="aspa"></div>
+            <div class="aspa"></div>
+        </div>
+    </div>
+
+</div>
+
+</header>
+
+<section class="oculto">
+
+<h2>¿Qué es la Energía Eólica?</h2>
+
+<div class="card">
+La energía eólica es la energía obtenida a partir del viento.
+Los aerogeneradores transforman la energía cinética del aire
+en electricidad mediante un generador. Es una fuente renovable,
+limpia y sostenible que ayuda a reducir la contaminación y la
+dependencia de combustibles fósiles.
+</div>
+
+</section>
+
+<section class="oculto">
+
+<h2>Componentes de un Aerogenerador</h2>
+
+<div class="grid">
+
+<div class="item">
+<h3>🌀 Aspas</h3>
+Captan la energía del viento.
+</div>
+
+<div class="item">
+<h3>⚙️ Rotor</h3>
+Transmite el movimiento generado por las aspas.
+</div>
+
+<div class="item">
+<h3>🔋 Generador</h3>
+Convierte la energía mecánica en electricidad.
+</div>
+
+<div class="item">
+<h3>🏗️ Torre</h3>
+Eleva el aerogenerador para aprovechar mejor el viento.
+</div>
+
+</div>
+
+</section>
+
+<section class="oculto">
+
+<h2>Datos y Comparaciones Reales</h2>
+
+<div class="comparaciones">
+
+<div class="dato">
+<h3>⚡ Hogares abastecidos</h3>
+Un aerogenerador moderno de 3 MW puede suministrar energía a aproximadamente entre 1.500 y 2.000 hogares por año.
+</div>
+
+<div class="dato">
+<h3>🌱 Menos contaminación</h3>
+La energía eólica produce electricidad sin emitir dióxido de carbono durante su funcionamiento.
+</div>
+
+<div class="dato">
+<h3>🌎 Recurso renovable</h3>
+El viento es una fuente natural que se renueva constantemente.
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>¡Gracias por ver la página!</h2>
+
+<p style="margin-top:20px;font-size:1.2rem;">
+#ENERGIAEOLICA<br>
+1°A
+</p>
+
+</footer>
+
+<script>
+const elementos = document.querySelectorAll('.oculto');
+
+function revelar(){
+    elementos.forEach(el=>{
+        const posicion = el.getBoundingClientRect().top;
+        const pantalla = window.innerHeight;
+
+        if(posicion < pantalla - 100){
+            el.classList.add('mostrar');
+        }
+    });
+}
+
+window.addEventListener('scroll', revelar);
+revelar();
+</script>
+
+</body>
+</html>
